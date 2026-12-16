@@ -1,83 +1,28 @@
-# Screenshots — Microsoft Entra OAuth 2.0 + OIDC PKCE Lab
+# Screenshot evidence
 
-This evidence set contains **12 selected screenshots** in workflow order. Each image supports a separate completed milestone. Repeated captures, failed troubleshooting screens, and unfinished work have been excluded.
+## Evidence index
 
-> **Privacy and security:** These are sanitized copies of the working screenshots. Raw access tokens, ID tokens, refresh tokens, authorization codes, and encoded JWT text are not included. Personal identity values and the token-bearing portions of screenshots are masked. Some screenshots retain tenant-specific discovery metadata URLs; a tenant ID is an identifier, not an authentication credential. Never publish live credentials or token material.
+1. [01-app-registration-overview.png](01-app-registration-overview.png) — Microsoft Entra app registration overview showing the lab application was created. Application, object, and tenant identifiers are redacted.
+2. [02-authentication-redirect-uris.png](02-authentication-redirect-uris.png) — Authentication platform configuration showing the Postman redirect URIs registered for the Mobile and desktop applications platform.
+3. [03-api-permissions-user-read.png](03-api-permissions-user-read.png) — Microsoft Graph delegated `User.Read` permission configured for the signed-in-user profile request.
+4. [04-postman-pkce-configuration.png](04-postman-pkce-configuration.png) — Postman OAuth 2.0 configuration showing Authorization Code (With PKCE), SHA-256 code challenge method, callback URL, and requested OIDC/Graph scopes. Sensitive configuration values are masked.
+5. [05-microsoft-authentication-success.png](05-microsoft-authentication-success.png) — Microsoft Entra authentication completed and returned to Postman's callback confirmation page. The browser address bar is cropped to avoid exposing authorization-code material.
+6. [06-postman-token-stored.png](06-postman-token-stored.png) — Postman's Manage Access Tokens view showing the saved token record. The bearer-token value is masked.
+7. [07-microsoft-graph-me-200-ok.png](07-microsoft-graph-me-200-ok.png) — Successful `GET https://graph.microsoft.com/v1.0/me` request with HTTP `200 OK`, demonstrating that Microsoft Graph accepted the delegated access token.
+8. [08-postman-token-refresh-view.png](08-postman-token-refresh-view.png) — Postman token view showing the token expiration/Refresh control and Auto-refresh Token setting. The access-token value is masked.
+9. [09-jwt-claim-inspection.png](09-jwt-claim-inspection.png) — JWT claim inspection showing the decoded token structure and claim fields. Token text and personal or tenant-specific identifiers are excluded or redacted; this is claim inspection, not signature validation.
+10. [10-oidc-discovery-document.png](10-oidc-discovery-document.png) — Microsoft OpenID Connect discovery document showing provider metadata such as issuer, authorization/token endpoints, supported scopes, and signing algorithm.
+11. [11-jwks-key-id-match.png](11-jwks-key-id-match.png) — Microsoft JWKS entry showing the RSA signing-key `kid` corresponding to the ID token header. This demonstrates key identification, not signature verification by itself.
+12. [12-python-rs256-verification-success.png](12-python-rs256-verification-success.png) — Local Python verification output confirming RS256 signature validation and successful issuer, audience, token-lifetime, key-ID, and tenant checks.
 
-## Screenshot 01 — Microsoft Entra app registration overview
+## Interpretation
 
-![App registration overview](01-app-registration-overview.png)
+The evidence documents the completed Microsoft Entra OAuth 2.0 Authorization Code flow with PKCE, delegated Microsoft Graph access, token refresh exercise, JWT claim inspection, OpenID Connect discovery, JWKS signing-key identification, and local RS256 signature validation.
 
-Shows the lab application registration in Microsoft Entra ID. Application, object, and tenant identifiers and the signed-in account label are redacted.
+The `200 OK` response for Microsoft Graph `/me` demonstrates that the acquired delegated access token was accepted by the API. The final Python output demonstrates that the ID token's signature and the selected claims passed the local validation checks implemented in the lab.
 
-## Screenshot 02 — Authentication redirect URI configuration
+The documented lab ends at successful RS256 signature and selected-claim verification. OIDC nonce validation was explored afterward but was **not completed**, so it is not included as a completed step or screenshot.
 
-![Authentication redirect URIs](02-authentication-redirect-uris.png)
+## Privacy and security
 
-Shows the Authentication page and the Postman callback redirect URIs registered for the Mobile and desktop applications platform.
-
-## Screenshot 03 — Microsoft Graph delegated permission
-
-![Microsoft Graph User.Read permission](03-api-permissions-user-read.png)
-
-Shows the Microsoft Graph delegated `User.Read` permission selected for the signed-in-user profile request.
-
-## Screenshot 04 — Postman Authorization Code with PKCE configuration
-
-![Postman PKCE configuration](04-postman-pkce-configuration.png)
-
-Shows Postman configured for Authorization Code (With PKCE), SHA-256 code challenge method, callback URL, and the delegated OIDC/Graph scopes. Tenant-specific endpoint and application values are masked.
-
-## Screenshot 05 — Microsoft authentication succeeded
-
-![Microsoft sign-in success](05-microsoft-authentication-success.png)
-
-Shows the Postman callback confirmation page reporting that the authentication call succeeded. The browser address bar is cropped out to avoid exposing the authorization code in the callback URL.
-
-## Screenshot 06 — Postman access token stored
-
-![Postman token record](06-postman-token-stored.png)
-
-Shows Postman's Manage Access Tokens detail panel and the named token record. The complete bearer-token value is masked.
-
-## Screenshot 07 — Microsoft Graph `/me` returned 200 OK
-
-![Microsoft Graph /me 200 OK](07-microsoft-graph-me-200-ok.png)
-
-Shows the `GET https://graph.microsoft.com/v1.0/me` request with HTTP `200 OK`. Personal profile response data is outside the crop; tenant-specific auth values are masked.
-
-## Screenshot 08 — Postman token refresh view
-
-![Postman token refresh](08-postman-token-refresh-view.png)
-
-Shows the selected token, its displayed expiration/Refresh control, and Auto-refresh Token enabled. The access-token value is masked.
-
-## Screenshot 09 — JWT claim inspection
-
-![JWT claim inspection](09-jwt-claim-inspection.png)
-
-Shows the decoded JWT payload claim structure. The encoded token column, tenant/application identifiers, opaque authentication metadata, and personal identity values are excluded or redacted. The screenshot illustrates claim inspection, not signature validation.
-
-## Screenshot 10 — OpenID Connect discovery document
-
-![OIDC discovery document](10-oidc-discovery-document.png)
-
-Shows the tenant-specific OpenID Connect discovery JSON and provider metadata, including issuer, endpoint locations, supported response types/scopes, and the RS256 signing algorithm. The tenant ID is an identifier in the public discovery metadata, not a credential; no token values are present.
-
-## Screenshot 11 — Microsoft JWKS signing-key identifier match
-
-![JWKS key ID match](11-jwks-key-id-match.png)
-
-Shows the ID token header's `kid` matched to the corresponding RSA public-key entry in Microsoft's JWKS document. This identifies the candidate key; the cryptographic signature verification is evidenced separately in screenshot 12.
-
-## Screenshot 12 — Local Python RS256 verification succeeded
-
-![Python RS256 verification success](12-python-rs256-verification-success.png)
-
-Shows the local Python verifier reporting a valid RS256 signature and successful matching-key, issuer, audience, token-lifetime, and tenant checks. No token value is printed.
-
----
-
-## Evidence boundary
-
-The documented lab ends after successful local RS256 signature verification and selected ID-token claim validation. OIDC nonce validation was attempted as a follow-on but was **not completed** and is not represented as a finished result.
+Screenshots are selected to avoid publishing raw access tokens, ID tokens, refresh tokens, authorization codes, or complete encoded JWTs. Personal identity values and unnecessary tenant/application identifiers are redacted where they are not needed to understand the evidence. Do not add live credentials or token material to this repository.
