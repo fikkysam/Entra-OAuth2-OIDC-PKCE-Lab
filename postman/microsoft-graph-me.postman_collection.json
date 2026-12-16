@@ -1,0 +1,42 @@
+{
+  "info": {
+    "_postman_id": "a8147229-4fb1-4c32-a20c-0a76ec6ef100",
+    "name": "Microsoft Entra OAuth2 PKCE - Graph /me",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "A simple request to verify an acquired delegated access token against Microsoft Graph. Configure OAuth 2.0 in the request Authorization tab or use a current collection/environment token."
+  },
+  "item": [
+    {
+      "name": "Get signed-in user profile",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://graph.microsoft.com/v1.0/me",
+          "protocol": "https",
+          "host": [
+            "graph",
+            "microsoft",
+            "com"
+          ],
+          "path": [
+            "v1.0",
+            "me"
+          ]
+        },
+        "description": "Requires a delegated Microsoft Graph access token with User.Read. Expected successful response: 200 OK."
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{graph_access_token}}",
+        "type": "string"
+      }
+    ]
+  }
+}
