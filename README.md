@@ -44,7 +44,7 @@ Create an app registration with:
 - Name: `IAM-Lab-OAuth2-PKCE`
 - Supported account type: Accounts in this organizational directory only
 - Platform: Mobile and desktop applications
-- Postman redirect URI used in this lab: `https://oauth.pstmn.io/v1/callback`
+- Postman redirect URIs used in this lab: `https://oauth.pstmn.io/v1/browser-callback` and `https://oauth.pstmn.io/v1/callback`
 - Public client flows: enabled
 - Microsoft Graph delegated permission: `User.Read`
 - No client secret
@@ -62,7 +62,7 @@ Postman may manage the callback field in its UI. Register the exact callback URL
 | Client Secret | Empty |
 | Code Challenge Method | SHA-256 |
 | Scope | `openid profile email offline_access User.Read` |
-| Client Authentication | No client secret is used; configure Postman so no secret is sent |
+| Client Authentication | Postman's selection was **Send client credentials in body**; the client-secret field remained blank |
 
 Replace placeholders with values from your own tenant. Do not commit the actual tenant/application identifiers if you prefer to keep them private.
 
@@ -70,7 +70,7 @@ Replace placeholders with values from your own tenant. Do not commit the actual 
 
 ### 1. App registration and delegated permission
 - Registered the single-tenant application.
-- Configured the Postman redirect URI.
+- Configured the Postman redirect URIs.
 - Enabled public-client flows.
 - Confirmed the Microsoft Graph delegated `User.Read` permission.
 
@@ -141,6 +141,12 @@ Created a local Python verifier using PyJWT and Cryptography. The script:
 
 The local run completed successfully and reported valid signature, matching key ID, issuer, audience, token lifetime, and tenant ID.
 
+## Screenshot evidence
+
+The companion screenshot evidence pack contains nine selected, non-duplicate, sanitized screenshots covering the app registration, redirect URIs, delegated permission, Postman PKCE configuration, successful sign-in, Graph API response, token renewal view, JWKS key match, and local Python verification.
+
+See [screenshots/README.md](screenshots/README.md) for the screenshot-by-screenshot guide. The screenshot images are supplied in the companion `Entra-OAuth2-OIDC-PKCE-Lab-Screenshots.zip`; extract the archive at the repository root to place the images in `screenshots/`.
+
 ## Python environment
 
 ```text
@@ -173,8 +179,11 @@ The script prompts for a fresh ID token with hidden terminal input. Never hard-c
 ├── .gitignore
 ├── postman/
 │   └── microsoft-graph-me.postman_collection.json
-└── docs/
-    └── token-claims.md
+├── docs/
+│   ├── architecture.md
+│   └── token-claims.md
+└── screenshots/
+    └── README.md
 ```
 
 ## Security and validation notes
