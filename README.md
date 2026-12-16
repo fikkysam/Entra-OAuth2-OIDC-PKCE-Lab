@@ -145,7 +145,7 @@ The local run completed successfully and reported valid signature, matching key 
 
 The companion screenshot evidence pack contains **12 selected, non-duplicate, sanitized screenshots** covering app registration, redirect URIs, delegated permissions, Postman PKCE configuration, successful sign-in, saved-token details, Microsoft Graph `/me`, refresh capability, JWT claim inspection, OIDC discovery, JWKS key identification, and local Python RS256 verification.
 
-See [screenshots/README.md](screenshots/README.md) for the screenshot-by-screenshot guide. Download the companion `Entra-OAuth2-OIDC-PKCE-Lab-Screenshots-12.zip` from the project handoff, extract it at the repository root, and commit the `screenshots/` folder so the images appear alongside the guide.
+See [screenshots/README.md](screenshots/README.md) for the screenshot-by-screenshot guide. Download the companion `Entra-OAuth2-OIDC-PKCE-Lab-Screenshots-12-Reduced-Redactions.zip` from the project handoff, extract it at the repository root, and commit the `screenshots/` folder so the images appear alongside the guide.
 
 ## Python environment
 
