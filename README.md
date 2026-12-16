@@ -143,9 +143,9 @@ The local run completed successfully and reported valid signature, matching key 
 
 ## Screenshot evidence
 
-The companion screenshot evidence pack contains nine selected, non-duplicate, sanitized screenshots covering the app registration, redirect URIs, delegated permission, Postman PKCE configuration, successful sign-in, Graph API response, token renewal view, JWKS key match, and local Python verification.
+The companion screenshot evidence pack contains **12 selected, non-duplicate, sanitized screenshots** covering app registration, redirect URIs, delegated permissions, Postman PKCE configuration, successful sign-in, saved-token details, Microsoft Graph `/me`, refresh capability, JWT claim inspection, OIDC discovery, JWKS key identification, and local Python RS256 verification.
 
-See [screenshots/README.md](screenshots/README.md) for the screenshot-by-screenshot guide. The screenshot images are supplied in the companion `Entra-OAuth2-OIDC-PKCE-Lab-Screenshots.zip`; extract the archive at the repository root to place the images in `screenshots/`.
+See [screenshots/README.md](screenshots/README.md) for the screenshot-by-screenshot guide. Download the companion `Entra-OAuth2-OIDC-PKCE-Lab-Screenshots-12.zip` from the project handoff, extract it at the repository root, and commit the `screenshots/` folder so the images appear alongside the guide.
 
 ## Python environment
 
@@ -183,7 +183,19 @@ The script prompts for a fresh ID token with hidden terminal input. Never hard-c
 │   ├── architecture.md
 │   └── token-claims.md
 └── screenshots/
-    └── README.md
+    ├── README.md
+    ├── 01-app-registration-overview.png
+    ├── 02-authentication-redirect-uris.png
+    ├── 03-api-permissions-user-read.png
+    ├── 04-postman-pkce-configuration.png
+    ├── 05-microsoft-authentication-success.png
+    ├── 06-postman-token-stored.png
+    ├── 07-microsoft-graph-me-200-ok.png
+    ├── 08-postman-token-refresh-view.png
+    ├── 09-jwt-claim-inspection.png
+    ├── 10-oidc-discovery-document.png
+    ├── 11-jwks-key-id-match.png
+    └── 12-python-rs256-verification-success.png
 ```
 
 ## Security and validation notes
